@@ -1,5 +1,9 @@
 {
   "totalImages": 3319,
+  "downloadableSplits": [
+    "valid",
+    "test"
+  ],
   "classes": [
     {
       "id": "bird",

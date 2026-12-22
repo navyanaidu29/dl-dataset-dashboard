@@ -8,9 +8,13 @@ const elements = {
   droneImages: document.querySelector("#drone-images"),
   trainingShare: document.querySelector("#training-share"),
   trainingCount: document.querySelector("#training-count"),
+  distributionTotal: document.querySelector("#distribution-total"),
   classChart: document.querySelector("#class-chart"),
   splitChart: document.querySelector("#split-chart"),
+  splitTableBody: document.querySelector("#split-table-body"),
+  splitTableFoot: document.querySelector("#split-table-foot"),
   sampleCount: document.querySelector("#sample-count"),
+  galleryTotal: document.querySelector("#gallery-total"),
   search: document.querySelector("#search-input"),
   classFilter: document.querySelector("#class-filter"),
   splitFilter: document.querySelector("#split-filter"),
@@ -30,17 +34,25 @@ const elements = {
 let dataset;
 let visibleLimit = sampleLimit;
 
-function renderOverview(data) {
-  elements.totalImages.textContent = formatNumber.format(data.totalImages);
+function renderMetrics(data) {
   const classCounts = Object.fromEntries(data.classes.map((item) => [item.id, item.total]));
-  elements.birdImages.textContent = formatNumber.format(classCounts.bird);
-  elements.droneImages.textContent = formatNumber.format(classCounts.drone);
   const trainingSplit = data.splits.find((item) => item.id === "train");
-  const trainingPercentage = (trainingSplit.total / data.totalImages) * 100;
-  elements.trainingShare.textContent = `${trainingPercentage.toFixed(1)}%`;
-  elements.trainingCount.textContent = `${formatNumber.format(trainingSplit.total)} training images`;
-  elements.sampleCount.textContent = formatNumber.format(data.samples.length);
+  if (elements.totalImages) elements.totalImages.textContent = formatNumber.format(data.totalImages);
+  if (elements.birdImages) elements.birdImages.textContent = formatNumber.format(classCounts.bird);
+  if (elements.droneImages) elements.droneImages.textContent = formatNumber.format(classCounts.drone);
+  if (elements.distributionTotal) elements.distributionTotal.textContent = formatNumber.format(data.totalImages);
+  if (trainingSplit && elements.trainingShare) {
+    elements.trainingShare.textContent = `${((trainingSplit.total / data.totalImages) * 100).toFixed(1)}%`;
+  }
+  if (trainingSplit && elements.trainingCount) {
+    elements.trainingCount.textContent = `${formatNumber.format(trainingSplit.total)} training images`;
+  }
+  if (elements.sampleCount) elements.sampleCount.textContent = formatNumber.format(data.samples.length);
+  if (elements.galleryTotal) elements.galleryTotal.textContent = formatNumber.format(data.samples.length);
+}
 
+function renderClassChart(data) {
+  if (!elements.classChart) return;
   elements.classChart.replaceChildren(
     ...data.classes.map((item) => {
       const share = (item.total / data.totalImages) * 100;
@@ -62,7 +74,10 @@ function renderOverview(data) {
       return tile;
     }),
   );
+}
 
+function renderSplitChart(data) {
+  if (!elements.splitChart) return;
   const maxSplit = Math.max(...data.splits.map((item) => item.total));
   elements.splitChart.replaceChildren(
     ...data.splits.map((item) => {
@@ -84,9 +99,50 @@ function renderOverview(data) {
       return column;
     }),
   );
+}
+
+function renderSplitTable(data) {
+  if (!elements.splitTableBody || !elements.splitTableFoot) return;
+  const rows = data.splits.map((split) => {
+    const row = document.createElement("tr");
+    const values = [
+      split.label,
+      formatNumber.format(split.distribution.bird),
+      formatNumber.format(split.distribution.drone),
+      formatNumber.format(split.total),
+      `${((split.total / data.totalImages) * 100).toFixed(1)}%`,
+    ];
+    values.forEach((value, index) => {
+      const cell = document.createElement(index === 0 ? "th" : "td");
+      if (index === 0) cell.scope = "row";
+      cell.textContent = value;
+      row.append(cell);
+    });
+    return row;
+  });
+  elements.splitTableBody.replaceChildren(...rows);
+
+  const footer = document.createElement("tr");
+  ["All splits", formatNumber.format(data.classes.find((item) => item.id === "bird").total),
+    formatNumber.format(data.classes.find((item) => item.id === "drone").total),
+    formatNumber.format(data.totalImages), "100%"].forEach((value, index) => {
+    const cell = document.createElement(index === 0 ? "th" : "td");
+    if (index === 0) cell.scope = "row";
+    cell.textContent = value;
+    footer.append(cell);
+  });
+  elements.splitTableFoot.replaceChildren(footer);
+}
+
+function renderDownloads(data) {
+  if (!elements.downloads) return;
+  const downloadable = new Set(
+    data.downloadableSplits || data.splits.map((split) => split.id),
+  );
+  const availableSplits = data.splits.filter((split) => downloadable.has(split.id));
 
   elements.downloads.replaceChildren(
-    ...data.splits.filter((item) => item.id !== "train").map((item) => {
+    ...availableSplits.map((item) => {
       const link = document.createElement("a");
       link.className = "download-link";
       link.href = encodeURIComponent(item.archive);
@@ -96,6 +152,12 @@ function renderOverview(data) {
       return link;
     }),
   );
+  if (!availableSplits.length) {
+    const message = document.createElement("span");
+    message.className = "download-unavailable";
+    message.textContent = "No archive files are available to download.";
+    elements.downloads.append(message);
+  }
 }
 
 function filteredSamples() {
@@ -110,10 +172,17 @@ function filteredSamples() {
   });
 }
 
+function openPreview(sample) {
+  elements.dialogImage.src = sample.src;
+  elements.dialogImage.alt = `${sample.label} image`;
+  elements.dialogLabel.textContent = `${sample.label.toUpperCase()} · ${splitNames[sample.split].toUpperCase()}`;
+  elements.dialogFilename.textContent = sample.filename;
+  elements.dialog.showModal();
+}
+
 function createImageCard(sample) {
   const card = document.createElement("article");
   card.className = "image-card";
-
   const openButton = document.createElement("button");
   openButton.className = "image-button";
   openButton.type = "button";
@@ -137,12 +206,12 @@ function createImageCard(sample) {
   split.className = "split-badge";
   split.textContent = splitNames[sample.split];
   top.append(label, split);
+
   const filename = document.createElement("span");
   filename.className = "image-filename";
   filename.title = sample.filename;
   filename.textContent = sample.filename;
   info.append(top, filename);
-
   card.append(openButton, info);
   return card;
 }
@@ -167,54 +236,59 @@ function renderGallery() {
     : "Showing all curated image previews";
 }
 
-function openPreview(sample) {
-  elements.dialogImage.src = sample.src;
-  elements.dialogImage.alt = `${sample.label} image`;
-  elements.dialogLabel.textContent = `${sample.label.toUpperCase()} · ${splitNames[sample.split].toUpperCase()}`;
-  elements.dialogFilename.textContent = sample.filename;
-  elements.dialog.showModal();
-}
-
 async function initialize() {
   try {
     const response = await fetch("data.json");
     if (!response.ok) throw new Error(`Dataset manifest request failed (${response.status})`);
     dataset = await response.json();
-    renderOverview(dataset);
-    renderGallery();
+    renderMetrics(dataset);
+    renderClassChart(dataset);
+    renderSplitChart(dataset);
+    renderSplitTable(dataset);
+    if (elements.grid) renderGallery();
+    renderDownloads(dataset);
   } catch (error) {
     console.error("Could not load the dataset explorer:", error);
-    elements.filterMessage.textContent =
-      "Dataset information could not be loaded. Start a local web server and refresh this page.";
+    if (elements.filterMessage) {
+      elements.filterMessage.textContent =
+        "Dataset information could not be loaded. Start a local web server and refresh this page.";
+    }
   }
 }
 
-elements.search.addEventListener("input", () => {
-  visibleLimit = sampleLimit;
-  renderGallery();
-});
-elements.classFilter.addEventListener("change", () => {
-  visibleLimit = sampleLimit;
-  renderGallery();
-});
-elements.splitFilter.addEventListener("change", () => {
-  visibleLimit = sampleLimit;
-  renderGallery();
-});
-elements.reset.addEventListener("click", () => {
-  elements.search.value = "";
-  elements.classFilter.value = "all";
-  elements.splitFilter.value = "all";
-  visibleLimit = sampleLimit;
-  renderGallery();
-});
-elements.loadMore.addEventListener("click", () => {
-  visibleLimit += sampleLimit;
-  renderGallery();
-});
-document.querySelector("#close-dialog").addEventListener("click", () => elements.dialog.close());
-elements.dialog.addEventListener("click", (event) => {
-  if (event.target === elements.dialog) elements.dialog.close();
-});
+if (elements.search && elements.classFilter && elements.splitFilter && elements.reset) {
+  elements.search.addEventListener("input", () => {
+    visibleLimit = sampleLimit;
+    renderGallery();
+  });
+  elements.classFilter.addEventListener("change", () => {
+    visibleLimit = sampleLimit;
+    renderGallery();
+  });
+  elements.splitFilter.addEventListener("change", () => {
+    visibleLimit = sampleLimit;
+    renderGallery();
+  });
+  elements.reset.addEventListener("click", () => {
+    elements.search.value = "";
+    elements.classFilter.value = "all";
+    elements.splitFilter.value = "all";
+    visibleLimit = sampleLimit;
+    renderGallery();
+  });
+}
+
+if (elements.loadMore) {
+  elements.loadMore.addEventListener("click", () => {
+    visibleLimit += sampleLimit;
+    renderGallery();
+  });
+}
+if (elements.dialog && elements.dialogImage && elements.dialogLabel && elements.dialogFilename) {
+  document.querySelector("#close-dialog").addEventListener("click", () => elements.dialog.close());
+  elements.dialog.addEventListener("click", (event) => {
+    if (event.target === elements.dialog) elements.dialog.close();
+  });
+}
 
 initialize();

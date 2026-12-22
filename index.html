@@ -3,217 +3,70 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Aerial object classification dataset dashboard for bird and drone imagery."
-    />
+    <meta name="description" content="Bird and drone aerial image dataset overview." />
     <meta name="theme-color" content="#f6f8f6" />
-    <title>Aerial Atlas — Dataset Dashboard</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
+    <title>Overview — Aerial Atlas</title>
+    <link rel="stylesheet" href="styles.css?v=3" />
+    <script src="app.js?v=3" defer></script>
   </head>
-  <body>
+  <body data-page="overview">
     <div class="app-shell">
       <aside class="sidebar">
-        <a class="brand" href="#overview" aria-label="Aerial Atlas overview">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M5 22.5 16 6l11 16.5H5Z" stroke="currentColor" stroke-width="1.6" />
-              <path d="M11 22.5 16 14l5 8.5M16 14v8.5" stroke="currentColor" stroke-width="1.6" />
-              <circle cx="16" cy="5.5" r="2" fill="currentColor" />
-            </svg>
-          </span>
+        <a class="brand" href="index.html" aria-label="Aerial Atlas overview">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 22.5 16 6l11 16.5H5Z" stroke="currentColor" stroke-width="1.6"/><path d="M11 22.5 16 14l5 8.5M16 14v8.5" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="5.5" r="2" fill="currentColor"/></svg></span>
           <span class="brand-name">aerial<span>atlas</span></span>
         </a>
-
         <div class="sidebar-label">WORKSPACE</div>
         <nav class="side-nav" aria-label="Dashboard navigation">
-          <a class="side-nav-link active" href="#overview">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <rect x="2.5" y="2.5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" />
-              <rect x="11.5" y="2.5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" />
-              <rect x="2.5" y="11.5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" />
-              <rect x="11.5" y="11.5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" />
-            </svg>
-            Overview
-          </a>
-          <a class="side-nav-link" href="#distribution">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M3 16.5V10m4.7 6.5V4m4.6 12.5V7m4.7 9.5V2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-            </svg>
-            Data distribution
-          </a>
-          <a class="side-nav-link" href="#gallery">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <rect x="2.5" y="3" width="15" height="14" rx="1.5" stroke="currentColor" stroke-width="1.5" />
-              <circle cx="7" cy="7.5" r="1.5" stroke="currentColor" stroke-width="1.3" />
-              <path d="m4 14 4-3 2.4 1.7 2.5-3.2L16 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            Image gallery
-          </a>
+          <a class="side-nav-link active" aria-current="page" href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="2.5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="11.5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="11.5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>Overview</a>
+          <a class="side-nav-link" href="distribution.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 16.5V10m4.7 6.5V4m4.6 12.5V7m4.7 9.5V2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Data distribution</a>
+          <a class="side-nav-link" href="gallery.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7.5" r="1.5" stroke="currentColor" stroke-width="1.3"/><path d="m4 14 4-3 2.4 1.7 2.5-3.2L16 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Image gallery</a>
         </nav>
-
         <div class="sidebar-label collection-label">CURRENT DATASET</div>
-        <div class="dataset-switcher">
-          <span class="dataset-avatar">AA</span>
-          <span class="dataset-switcher-copy">
-            <strong>Aerial classifier</strong>
-            <span>Image classification</span>
-          </span>
-          <span class="switcher-caret" aria-hidden="true">⌄</span>
-        </div>
-        <div class="sidebar-status">
-          <span class="status-indicator"></span>
-          Local dataset ready
-        </div>
-        <div class="sidebar-bottom">
-          <span class="sidebar-bottom-mark">AA</span>
-          <span><strong>Dataset explorer</strong><small>Local workspace</small></span>
-        </div>
+        <div class="dataset-switcher"><span class="dataset-avatar">AA</span><span class="dataset-switcher-copy"><strong>Aerial classifier</strong><span>Image classification</span></span><span class="switcher-caret" aria-hidden="true">⌄</span></div>
+        <div class="sidebar-status"><span class="status-indicator"></span>Local dataset ready</div>
+        <div class="sidebar-bottom"><span class="sidebar-bottom-mark">AA</span><span><strong>Dataset explorer</strong><small>Local workspace</small></span></div>
       </aside>
 
       <div class="workspace">
         <header class="topbar">
           <div class="breadcrumbs"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong>Overview</strong></div>
-          <div class="topbar-actions">
-            <span class="topbar-status"><span class="status-indicator"></span> Data available</span>
-            <a class="topbar-button" href="#downloads">
-              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <path d="M9 2.5v8m0 0 3-3m-3 3-3-3M3.5 11v3.5h11V11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              Download data
-            </a>
-          </div>
+          <div class="topbar-actions"><span class="topbar-status"><span class="status-indicator"></span>Data available</span><a class="topbar-button" href="distribution.html#downloads"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2.5v8m0 0 3-3m-3 3-3-3M3.5 11v3.5h11V11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download data</a></div>
         </header>
 
-        <main class="dashboard-main" id="overview">
+        <main class="dashboard-main">
           <section class="page-heading">
-            <div>
-              <div class="page-eyebrow">DATASET DASHBOARD <span>·</span> COMPUTER VISION</div>
-              <h1>Aerial Object Classification</h1>
-              <p>Bird and drone imagery, organized for a clear view of your dataset.</p>
-            </div>
-            <div class="page-meta">
-              <span class="meta-label">SOURCE</span>
-              <strong>3 dataset archives</strong>
-              <span>Train · Validation · Test</span>
-            </div>
+            <div><div class="page-eyebrow">DATASET DASHBOARD <span>·</span> COMPUTER VISION</div><h1>Aerial Object Classification</h1><p>Bird and drone imagery, organized for a clear view of your dataset.</p></div>
+            <div class="page-meta"><span class="meta-label">DATASET SOURCE</span><strong>3 archive splits</strong><span>Train · Validation · Test</span></div>
           </section>
 
           <section class="stats-strip" aria-label="Dataset key metrics">
-            <article class="stat-card">
-              <div class="stat-card-top"><span class="stat-label">TOTAL IMAGES</span><span class="stat-icon">▧</span></div>
-              <strong id="total-images" class="stat-value">—</strong>
-              <span class="stat-caption">Across all dataset splits</span>
-            </article>
-            <article class="stat-card">
-              <div class="stat-card-top"><span class="stat-label">BIRD IMAGES</span><span class="stat-icon bird-icon">●</span></div>
-              <strong id="bird-images" class="stat-value">—</strong>
-              <span class="stat-caption">Labeled class</span>
-            </article>
-            <article class="stat-card">
-              <div class="stat-card-top"><span class="stat-label">DRONE IMAGES</span><span class="stat-icon drone-icon">◈</span></div>
-              <strong id="drone-images" class="stat-value">—</strong>
-              <span class="stat-caption">Labeled class</span>
-            </article>
-            <article class="stat-card">
-              <div class="stat-card-top"><span class="stat-label">TRAINING SHARE</span><span class="stat-icon">↗</span></div>
-              <strong id="training-share" class="stat-value">—</strong>
-              <span id="training-count" class="stat-caption">Of all images</span>
-            </article>
+            <article class="stat-card"><div class="stat-card-top"><span class="stat-label">TOTAL IMAGES</span><span class="stat-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div><strong id="total-images" class="stat-value">—</strong><span class="stat-caption">Across all dataset splits</span></article>
+            <article class="stat-card"><div class="stat-card-top"><span class="stat-label">BIRD IMAGES</span><span class="stat-icon bird-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 11c3.1-.1 4.7-2 6.1-4.9 1.4 2.4 3.9 3.8 7.9 3.8-1.6 3.3-4.2 5-7.7 5-2.7 0-4.7-1.1-6.3-3.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 10.1 7.9 15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span></div><strong id="bird-images" class="stat-value">—</strong><span class="stat-caption">Labeled class</span></article>
+            <article class="stat-card"><div class="stat-card-top"><span class="stat-label">DRONE IMAGES</span><span class="stat-icon drone-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 7 2-1h2l2 1 1 2v2l-1 2-2 1H9l-2-1-1-2V9l1-2Z" stroke="currentColor" stroke-width="1.4"/><path d="M7.5 7.5 4 4m8.5 3.5L16 4m-8.5 8.5L4 16m8.5-3.5L16 16M2.5 3.5h3v3h-3zm12 0h3v3h-3zm-12 10h3v3h-3zm12 0h3v3h-3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span></div><strong id="drone-images" class="stat-value">—</strong><span class="stat-caption">Labeled class</span></article>
+            <article class="stat-card"><div class="stat-card-top"><span class="stat-label">TRAINING SHARE</span><span class="stat-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 15.5h14M5 13V9m5 4V5m5 8V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><strong id="training-share" class="stat-value">—</strong><span id="training-count" class="stat-caption">Of all images</span></article>
           </section>
 
-          <section class="analytics-section" id="distribution">
-            <div class="section-heading">
-              <div>
-                <h2>Dataset overview</h2>
-                <p>Image counts by class and data split</p>
-              </div>
-              <span class="section-context">SOURCE: ARCHIVE FOLDER LABELS</span>
-            </div>
-            <div class="chart-grid">
-              <article class="chart-card">
-                <div class="card-heading">
-                  <div><h3>Class distribution</h3><p>Overall image balance by class</p></div>
-                  <span class="card-menu" aria-hidden="true">···</span>
-                </div>
-                <div id="class-chart" class="class-chart" aria-label="Image distribution by class"></div>
-                <div class="chart-footnote"><span class="legend-dot bird-dot"></span>Bird <span class="legend-dot drone-dot"></span>Drone</div>
-              </article>
-              <article class="chart-card split-card">
-                <div class="card-heading">
-                  <div><h3>Dataset splits</h3><p>Train, validation, and test images</p></div>
-                  <span class="card-menu" aria-hidden="true">···</span>
-                </div>
-                <div id="split-chart" class="split-chart" aria-label="Image distribution by split"></div>
-                <div class="chart-footnote">Counts shown above each bar</div>
-              </article>
-            </div>
-            <div class="dataset-note">
-              <span class="note-icon" aria-hidden="true">i</span>
-              <p><strong>Classification dataset.</strong> The supplied archives have image-level folder labels, but no bounding-box annotation files or trained model weights. This dashboard summarizes the data and previews images; it does not generate detections or model predictions.</p>
-            </div>
+          <section class="section-heading overview-section-heading">
+            <div><h2>Explore your dataset</h2><p>Choose a workspace to inspect the data in more detail.</p></div>
+            <span class="section-context">3,319 LABELED IMAGES</span>
           </section>
-
-          <section class="gallery-section" id="gallery">
-            <div class="gallery-heading">
-              <div><h2>Image gallery</h2><p>Browse a curated sample of the original images.</p></div>
-              <span class="gallery-count"><strong id="sample-count">—</strong> sample images</span>
-            </div>
-            <div class="gallery-toolbar">
-              <label class="search-wrap">
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5" />
-                  <path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                </svg>
-                <input id="search-input" type="search" placeholder="Search by filename..." autocomplete="off" />
-              </label>
-              <div class="filter-group">
-                <label class="visually-hidden" for="class-filter">Filter by class</label>
-                <select id="class-filter">
-                  <option value="all">All classes</option>
-                  <option value="bird">Bird</option>
-                  <option value="drone">Drone</option>
-                </select>
-                <label class="visually-hidden" for="split-filter">Filter by split</label>
-                <select id="split-filter">
-                  <option value="all">All splits</option>
-                  <option value="train">Train</option>
-                  <option value="valid">Validation</option>
-                  <option value="test">Test</option>
-                </select>
-                <button id="reset-filters" class="reset-button" type="button">Reset filters</button>
-              </div>
-            </div>
-            <div id="active-filter-message" class="results-message" aria-live="polite"></div>
-            <div id="image-grid" class="image-grid"></div>
-            <div id="empty-state" class="empty-state" hidden>
-              <span aria-hidden="true">⌕</span>
-              <h3>No matching images</h3>
-              <p>Try a different search or reset your filters.</p>
-            </div>
-            <div class="gallery-footer">
-              <span id="visible-count" aria-live="polite"></span>
-              <button id="load-more" class="button button-outline" type="button">Load more images <span aria-hidden="true">↓</span></button>
-            </div>
+          <section class="page-links" aria-label="Dataset sections">
+            <a class="page-link-card" href="distribution.html">
+              <span class="page-link-icon chart-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V11m5 8V5m5 14v-6m5 6V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="page-link-copy"><span class="page-link-eyebrow">DATA ANALYTICS</span><strong>Data distribution</strong><span>Compare bird and drone classes across training, validation, and test splits.</span></span>
+              <span class="page-link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="page-link-card" href="gallery.html">
+              <span class="page-link-icon gallery-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="9" r="1.7" stroke="currentColor" stroke-width="1.5"/><path d="m5 17 5-4 3 2 3-4 3 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="page-link-copy"><span class="page-link-eyebrow">IMAGE EXPLORER</span><strong>Image gallery</strong><span>Search 48 sample images and filter by class or dataset split.</span></span>
+              <span class="page-link-arrow" aria-hidden="true">→</span>
+            </a>
           </section>
-
-          <section class="download-banner" id="downloads">
-            <div class="download-copy">
-              <span class="download-icon" aria-hidden="true">↓</span>
-              <div><h2>Download available dataset splits</h2><p>Validation and test archives are included here. The training ZIP is not in this repository.</p></div>
-            </div>
-            <div id="download-links" class="download-links"></div>
-          </section>
-          <footer class="footer"><span>Aerial Atlas <span class="footer-separator">/</span> Dataset dashboard</span><span>Local data · No model predictions</span></footer>
+          <div class="dataset-note overview-note"><span class="note-icon" aria-hidden="true">i</span><p><strong>About this dataset.</strong> The supplied archives have image-level folder labels only. No bounding-box annotations or trained model weights were provided.</p></div>
+          <footer class="footer"><span>Aerial Atlas <span class="footer-separator">/</span> Overview</span><span>Local data · No model predictions</span></footer>
         </main>
       </div>
     </div>
-
-    <dialog id="image-dialog" class="image-dialog">
-      <button id="close-dialog" class="dialog-close" type="button" aria-label="Close image preview">×</button>
-      <img id="dialog-image" src="" alt="" />
-      <div class="dialog-caption"><span id="dialog-label"></span><span id="dialog-filename"></span></div>
-    </dialog>
   </body>
 </html>
