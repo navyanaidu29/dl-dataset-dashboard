@@ -33,12 +33,11 @@ py -m streamlit run app.py
 - `Project Title.docx`, `Bird.docx`, `Drone.docx` — project overview and class notes
 - `test-20261218T125347Z-1-001.zip` — test split archive
 - `valid-20261218T130539Z-1-001.zip` — validation split archive
+- `Bird.zip` — bird images from the training split
+- `Drone.zip` — drone images from the training split
 - `Drone.pdf` — drone class notes
 - `assets/samples/` — 48 image previews used by the static gallery
 
-## Training Data (`train-20261218T125901Z-1-001.zip`)
-The full training archive (~62.4 MB, 2,662 images across `drone` and `bird`) exceeds GitHub's 25 MB browser upload limit, so host it externally and add the link here:
-- Download link: `<paste Google Drive / Kaggle / Hugging Face URL>`
-
 The static website displays statistics for all 3,319 images. Its download
-buttons link only to the test and validation archives included in this repository.
+buttons link to the bird and drone training archives and the test and validation
+archives included in this repository.

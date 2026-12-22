@@ -136,13 +136,12 @@ function renderSplitTable(data) {
 
 function renderDownloads(data) {
   if (!elements.downloads) return;
-  const downloadable = new Set(
-    data.downloadableSplits || data.splits.map((split) => split.id),
-  );
-  const availableSplits = data.splits.filter((split) => downloadable.has(split.id));
+  const downloadFiles = data.downloadArchives || data.splits
+    .filter((split) => (data.downloadableSplits || data.splits.map((item) => item.id)).includes(split.id))
+    .map((split) => ({ label: split.label, archive: split.archive }));
 
   elements.downloads.replaceChildren(
-    ...availableSplits.map((item) => {
+    ...downloadFiles.map((item) => {
       const link = document.createElement("a");
       link.className = "download-link";
       link.href = encodeURIComponent(item.archive);
@@ -152,7 +151,7 @@ function renderDownloads(data) {
       return link;
     }),
   );
-  if (!availableSplits.length) {
+  if (!downloadFiles.length) {
     const message = document.createElement("span");
     message.className = "download-unavailable";
     message.textContent = "No archive files are available to download.";

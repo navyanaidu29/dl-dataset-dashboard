@@ -1,8 +1,22 @@
 {
   "totalImages": 3319,
-  "downloadableSplits": [
-    "valid",
-    "test"
+  "downloadArchives": [
+    {
+      "label": "Bird training",
+      "archive": "Bird.zip"
+    },
+    {
+      "label": "Drone training",
+      "archive": "Drone.zip"
+    },
+    {
+      "label": "Validation",
+      "archive": "valid-20261218T130539Z-1-001.zip"
+    },
+    {
+      "label": "Test",
+      "archive": "test-20261218T125347Z-1-001.zip"
+    }
   ],
   "classes": [
     {
