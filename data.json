@@ -1,0 +1,385 @@
+{
+  "totalImages": 3319,
+  "classes": [
+    {
+      "id": "bird",
+      "label": "Bird",
+      "total": 1752
+    },
+    {
+      "id": "drone",
+      "label": "Drone",
+      "total": 1567
+    }
+  ],
+  "splits": [
+    {
+      "id": "train",
+      "label": "Train",
+      "total": 2662,
+      "distribution": {
+        "bird": 1414,
+        "drone": 1248
+      },
+      "archive": "train-20261218T125901Z-1-001.zip"
+    },
+    {
+      "id": "valid",
+      "label": "Validation",
+      "total": 442,
+      "distribution": {
+        "bird": 217,
+        "drone": 225
+      },
+      "archive": "valid-20261218T130539Z-1-001.zip"
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "total": 215,
+      "distribution": {
+        "bird": 121,
+        "drone": 94
+      },
+      "archive": "test-20261218T125347Z-1-001.zip"
+    }
+  ],
+  "samples": [
+    {
+      "id": "train-bird-1",
+      "split": "train",
+      "label": "bird",
+      "filename": "000596bc75926abe_jpg.rf.49cf79ededcab42c160f599b1104f421.jpg",
+      "src": "assets/samples/train_bird_1.jpg"
+    },
+    {
+      "id": "train-bird-2",
+      "split": "train",
+      "label": "bird",
+      "filename": "013e94a8cd64c2c1_jpg.rf.2d7dfc79ddd9291328c9e8a71b6ab0a4.jpg",
+      "src": "assets/samples/train_bird_2.jpg"
+    },
+    {
+      "id": "train-bird-3",
+      "split": "train",
+      "label": "bird",
+      "filename": "05f8f80d43c3f94f_jpg.rf.72bb011208b32d93918aad7ce2596d57.jpg",
+      "src": "assets/samples/train_bird_3.jpg"
+    },
+    {
+      "id": "train-bird-4",
+      "split": "train",
+      "label": "bird",
+      "filename": "0ac84f66f1c15403_jpg.rf.e0e5e3b9dd6b4a3b887e321ef61c1608.jpg",
+      "src": "assets/samples/train_bird_4.jpg"
+    },
+    {
+      "id": "train-bird-5",
+      "split": "train",
+      "label": "bird",
+      "filename": "10312b8bf9a4e7b4_jpg.rf.ad2d72016b53c5fd47f7e65364a6983a.jpg",
+      "src": "assets/samples/train_bird_5.jpg"
+    },
+    {
+      "id": "train-bird-6",
+      "split": "train",
+      "label": "bird",
+      "filename": "14a836065d44f1ee_jpg.rf.d2174f58ef98230a5f1c99ffbd9337cc.jpg",
+      "src": "assets/samples/train_bird_6.jpg"
+    },
+    {
+      "id": "train-bird-7",
+      "split": "train",
+      "label": "bird",
+      "filename": "196d123343fb8a86_jpg.rf.6a10726d7dc4ee4b3361877d0e3ac312.jpg",
+      "src": "assets/samples/train_bird_7.jpg"
+    },
+    {
+      "id": "train-bird-8",
+      "split": "train",
+      "label": "bird",
+      "filename": "1ebd7c061ae917b8_jpg.rf.9d595722f1ee67b8c97adff34052970f.jpg",
+      "src": "assets/samples/train_bird_8.jpg"
+    },
+    {
+      "id": "train-drone-1",
+      "split": "train",
+      "label": "drone",
+      "filename": "foto00117_png.rf.3fa4f4dbcfefb2e1eb9091247853f528.jpg",
+      "src": "assets/samples/train_drone_1.jpg"
+    },
+    {
+      "id": "train-drone-2",
+      "split": "train",
+      "label": "drone",
+      "filename": "moto03510_png.rf.247e9ffff6f4617542fdd7012664a8aa.jpg",
+      "src": "assets/samples/train_drone_2.jpg"
+    },
+    {
+      "id": "train-drone-3",
+      "split": "train",
+      "label": "drone",
+      "filename": "pic_088_jpg.rf.483f4e04d42b39d2f6fdd866f7d454ba.jpg",
+      "src": "assets/samples/train_drone_3.jpg"
+    },
+    {
+      "id": "train-drone-4",
+      "split": "train",
+      "label": "drone",
+      "filename": "pic_164_jpg.rf.3f76aa2ec532abf9b0cf1787f1d928dc.jpg",
+      "src": "assets/samples/train_drone_4.jpg"
+    },
+    {
+      "id": "train-drone-5",
+      "split": "train",
+      "label": "drone",
+      "filename": "pic_344_jpg.rf.ca19fe085b50459feedeefb71ce47e8d.jpg",
+      "src": "assets/samples/train_drone_5.jpg"
+    },
+    {
+      "id": "train-drone-6",
+      "split": "train",
+      "label": "drone",
+      "filename": "pic_550_jpg.rf.65082b549c204e41a26e24bbe10e8575.jpg",
+      "src": "assets/samples/train_drone_6.jpg"
+    },
+    {
+      "id": "train-drone-7",
+      "split": "train",
+      "label": "drone",
+      "filename": "pic_841_jpg.rf.b25f395f3b58d0fe169e72012fc0ccde.jpg",
+      "src": "assets/samples/train_drone_7.jpg"
+    },
+    {
+      "id": "train-drone-8",
+      "split": "train",
+      "label": "drone",
+      "filename": "yoto10818_png.rf.b5f787936f59d0c003d5ee0a1ec2aef8.jpg",
+      "src": "assets/samples/train_drone_8.jpg"
+    },
+    {
+      "id": "valid-bird-1",
+      "split": "valid",
+      "label": "bird",
+      "filename": "000b4796f7fb05df_jpg.rf.424af2aea307cff3f4ecfc227b17493e.jpg",
+      "src": "assets/samples/valid_bird_1.jpg"
+    },
+    {
+      "id": "valid-bird-2",
+      "split": "valid",
+      "label": "bird",
+      "filename": "01ccc69cf80410d4_jpg.rf.f139efa2dab3009d79916c08fc03aea2.jpg",
+      "src": "assets/samples/valid_bird_2.jpg"
+    },
+    {
+      "id": "valid-bird-3",
+      "split": "valid",
+      "label": "bird",
+      "filename": "06c2a2f375fa0c06_jpg.rf.3bcd552f23ad314bf6675f2dc23f3f8b.jpg",
+      "src": "assets/samples/valid_bird_3.jpg"
+    },
+    {
+      "id": "valid-bird-4",
+      "split": "valid",
+      "label": "bird",
+      "filename": "0d793d8ffd230c84_jpg.rf.c34e5972d7db5c53a66844629e440372.jpg",
+      "src": "assets/samples/valid_bird_4.jpg"
+    },
+    {
+      "id": "valid-bird-5",
+      "split": "valid",
+      "label": "bird",
+      "filename": "10de11d602734e1b_jpg.rf.a90a4bc9547b8fdd61a7cc701ec0581e.jpg",
+      "src": "assets/samples/valid_bird_5.jpg"
+    },
+    {
+      "id": "valid-bird-6",
+      "split": "valid",
+      "label": "bird",
+      "filename": "154542e57486ce89_jpg.rf.3e437546284935064ed6c2b49d80afef.jpg",
+      "src": "assets/samples/valid_bird_6.jpg"
+    },
+    {
+      "id": "valid-bird-7",
+      "split": "valid",
+      "label": "bird",
+      "filename": "1a10e4d3ac55c95a_jpg.rf.7aa9718dc3320f69dba8714bcc747024.jpg",
+      "src": "assets/samples/valid_bird_7.jpg"
+    },
+    {
+      "id": "valid-bird-8",
+      "split": "valid",
+      "label": "bird",
+      "filename": "1ea3554554ef3144_jpg.rf.0d4ff284a68812fdacc1e978b701a867.jpg",
+      "src": "assets/samples/valid_bird_8.jpg"
+    },
+    {
+      "id": "valid-drone-1",
+      "split": "valid",
+      "label": "drone",
+      "filename": "foto00088_png.rf.7dbd3ac5299d59e29c1380d9e5e04fa4.jpg",
+      "src": "assets/samples/valid_drone_1.jpg"
+    },
+    {
+      "id": "valid-drone-2",
+      "split": "valid",
+      "label": "drone",
+      "filename": "moto11659_png.rf.da3d80316c3fc6ecb1025ece7fa9cc21.jpg",
+      "src": "assets/samples/valid_drone_2.jpg"
+    },
+    {
+      "id": "valid-drone-3",
+      "split": "valid",
+      "label": "drone",
+      "filename": "pic_1102_jpg.rf.2e2a637fa34d5c4aa9e4b1cbf35f6eed.jpg",
+      "src": "assets/samples/valid_drone_3.jpg"
+    },
+    {
+      "id": "valid-drone-4",
+      "split": "valid",
+      "label": "drone",
+      "filename": "pic_248_jpg.rf.216198cc02ba507a2368dd14f1e13ee3.jpg",
+      "src": "assets/samples/valid_drone_4.jpg"
+    },
+    {
+      "id": "valid-drone-5",
+      "split": "valid",
+      "label": "drone",
+      "filename": "pic_422_jpg.rf.0c6889b2b7b06ec0d2380732018e2115.jpg",
+      "src": "assets/samples/valid_drone_5.jpg"
+    },
+    {
+      "id": "valid-drone-6",
+      "split": "valid",
+      "label": "drone",
+      "filename": "pic_670_jpg.rf.8b90febf72c8b402a747cb037b00611a.jpg",
+      "src": "assets/samples/valid_drone_6.jpg"
+    },
+    {
+      "id": "valid-drone-7",
+      "split": "valid",
+      "label": "drone",
+      "filename": "pic_836_jpg.rf.b564849bf8492e1b50d6bf12b5055438.jpg",
+      "src": "assets/samples/valid_drone_7.jpg"
+    },
+    {
+      "id": "valid-drone-8",
+      "split": "valid",
+      "label": "drone",
+      "filename": "yoto10586_png.rf.0ce67f640c641e848c52f7d0ddcf2232.jpg",
+      "src": "assets/samples/valid_drone_8.jpg"
+    },
+    {
+      "id": "test-bird-1",
+      "split": "test",
+      "label": "bird",
+      "filename": "00083b384685315d_jpg.rf.abfd1b2cc8c681777bae66d5327bb9ea.jpg",
+      "src": "assets/samples/test_bird_1.jpg"
+    },
+    {
+      "id": "test-bird-2",
+      "split": "test",
+      "label": "bird",
+      "filename": "02920d485acc2e5e_jpg.rf.ed75b6b1a742ac9388c0927b028d6058.jpg",
+      "src": "assets/samples/test_bird_2.jpg"
+    },
+    {
+      "id": "test-bird-3",
+      "split": "test",
+      "label": "bird",
+      "filename": "0672a6d2f99b40bd_jpg.rf.a322180b2df2c1f7c651480b6088b48c.jpg",
+      "src": "assets/samples/test_bird_3.jpg"
+    },
+    {
+      "id": "test-bird-4",
+      "split": "test",
+      "label": "bird",
+      "filename": "0a7e246b483ed57b_jpg.rf.446903614d856f120545c0fc350c2209.jpg",
+      "src": "assets/samples/test_bird_4.jpg"
+    },
+    {
+      "id": "test-bird-5",
+      "split": "test",
+      "label": "bird",
+      "filename": "0f2320dc4b4d00d0_jpg.rf.6d71845942f3e1d5bc0ed9da4ec57983.jpg",
+      "src": "assets/samples/test_bird_5.jpg"
+    },
+    {
+      "id": "test-bird-6",
+      "split": "test",
+      "label": "bird",
+      "filename": "1635c925ad4d0ef0_jpg.rf.51670241c892392b554d9144e4b76054.jpg",
+      "src": "assets/samples/test_bird_6.jpg"
+    },
+    {
+      "id": "test-bird-7",
+      "split": "test",
+      "label": "bird",
+      "filename": "1ae6a6bb9a34e16d_jpg.rf.80b2e83ffabccb4d65399289a57a4818.jpg",
+      "src": "assets/samples/test_bird_7.jpg"
+    },
+    {
+      "id": "test-bird-8",
+      "split": "test",
+      "label": "bird",
+      "filename": "1e5479fa848be57b_jpg.rf.126c4dfb574482a7ff940570206491a3.jpg",
+      "src": "assets/samples/test_bird_8.jpg"
+    },
+    {
+      "id": "test-drone-1",
+      "split": "test",
+      "label": "drone",
+      "filename": "foto01799_png.rf.7b06ce6abb9f307efa437ed34e863e21.jpg",
+      "src": "assets/samples/test_drone_1.jpg"
+    },
+    {
+      "id": "test-drone-2",
+      "split": "test",
+      "label": "drone",
+      "filename": "moto16096_png.rf.ec3e6ed54c4c630358af3e361ac63c12.jpg",
+      "src": "assets/samples/test_drone_2.jpg"
+    },
+    {
+      "id": "test-drone-3",
+      "split": "test",
+      "label": "drone",
+      "filename": "pic_1060_jpg.rf.d00ccddcc08a3f38a736d8a8434aadf6.jpg",
+      "src": "assets/samples/test_drone_3.jpg"
+    },
+    {
+      "id": "test-drone-4",
+      "split": "test",
+      "label": "drone",
+      "filename": "pic_183_jpg.rf.652c3d229bf841ce65e500a44e79edbc.jpg",
+      "src": "assets/samples/test_drone_4.jpg"
+    },
+    {
+      "id": "test-drone-5",
+      "split": "test",
+      "label": "drone",
+      "filename": "pic_415_jpg.rf.099a5e6047658e0798a525c963b4f0aa.jpg",
+      "src": "assets/samples/test_drone_5.jpg"
+    },
+    {
+      "id": "test-drone-6",
+      "split": "test",
+      "label": "drone",
+      "filename": "pic_669_jpg.rf.04ceaf480d5110a1b1a0b625a42d7178.jpg",
+      "src": "assets/samples/test_drone_6.jpg"
+    },
+    {
+      "id": "test-drone-7",
+      "split": "test",
+      "label": "drone",
+      "filename": "pic_885_jpg.rf.8ba6e230f039420d39ad78c04ed40f05.jpg",
+      "src": "assets/samples/test_drone_7.jpg"
+    },
+    {
+      "id": "test-drone-8",
+      "split": "test",
+      "label": "drone",
+      "filename": "yoto09716_png.rf.c8d1dc0a6328baa37563d192322690bb.jpg",
+      "src": "assets/samples/test_drone_8.jpg"
+    }
+  ]
+}
